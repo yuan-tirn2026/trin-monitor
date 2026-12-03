@@ -1,3 +1,12 @@
+import os
+
+# ==================== 云端代理配置区 ====================
+# 这段代码只在 GitHub Actions (云端) 运行时才会生效，不会影响你本地电脑的运行
+if os.getenv("GITHUB_ACTIONS") == "true":
+    # 如果是在云端跑，自动挂上代理，绕过限流
+    os.environ['HTTP_PROXY'] = 'http://47.96.164.14:8080'
+    os.environ['HTTPS_PROXY'] = 'http://47.96.164.14:8080'
+# ========================================================
 import akshare as ak
 import pandas as pd
 import datetime
